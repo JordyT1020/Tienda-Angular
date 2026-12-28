@@ -1,0 +1,30 @@
+<header>
+  <div class="wrap top">
+    <div class="brand"><span>N</span>nexo</div>
+    <div class="summary" aria-live="polite">
+      <small>{{mensaje}}</small><b>Compras <i>{{compras}}</i></b>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <h1>Catálogo de productos</h1>
+    <div class="tabs">
+      @for(opcion of filtros; track opcion){
+      <button [attr.aria-pressed]="opcion===filtro" (click)="filtro=opcion">
+        {{opcion}}
+      </button>
+      }
+    </div>
+  </div>
+  <section>
+    @for(producto of visibles;track producto.id){
+    <app-tarjeta-producto
+      [producto]="producto"
+      (comprar)="descontarStock($event)"
+    />
+    } @empty {
+    <p>No hay productos en esta selección.</p>
+    }
+  </section>
+</main>

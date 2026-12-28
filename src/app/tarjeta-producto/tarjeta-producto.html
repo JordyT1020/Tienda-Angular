@@ -1,0 +1,27 @@
+<article>
+  <div class="visual">
+    <img [src]="producto.id+'.svg'" [alt]="producto.nombre" />
+  </div>
+  <h2>{{producto.nombre}}</h2>
+  <div class="info">
+    <strong>{{producto.precio | currency:'USD'}}</strong>
+    @if(producto.stock===0){<span class="out">Agotado</span>}@else{<span
+      >Stock: {{producto.stock}}</span
+    >}
+  </div>
+  <button [disabled]="producto.stock===0" (click)="comprar.emit(producto.id)">
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="M2 3h3l3 13h12l2-9H6" />
+      <circle cx="10" cy="20" r="1" />
+      <circle cx="19" cy="20" r="1" /></svg
+    >Comprar
+  </button>
+</article>
